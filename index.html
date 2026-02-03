@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head> 
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prayrs</title>
+    <script src="./node_modules/axios/dist/axios.min.js"></script>
+</head>
+
+    <style>
+        body{
+           background: linear-gradient(to right,#01022de9 30% , #0000009c),
+            url(my.gpj.jpeg), no-repeat;
+            font-family: sans-serif;
+            color: white;
+            padding: 0;
+            margin: 0;
+            direction: rtl;
+            
+        }
+
+        .prayers{
+            display: flex;
+            width: 100%;
+            /* justify-content: space-around;
+            align-items: center; */
+        }
+
+        .prayers h1{
+            padding: 10px;
+            margin: 20px;
+            font-weight: 500;
+            font-size: 40px;
+           
+        }
+        .cards{
+            height: 150px;
+            width: 40%;
+            margin: 0 8px;
+            box-shadow: 0 0 15px rgba(0 0 0 / 3);
+            padding: 15px;
+            margin: 20px 15px;
+            /* flex-grow: 1;
+            flex-shrink: 0; */
+        }
+        .width-alfjr{
+            width: 15%;
+        }
+        .prayer h2{
+            font-size: 40px;
+            font-weight: 500;
+        }
+        header{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin:  20px 0;
+            box-shadow: 0 0 15px rgba(0 0 0 / 3);
+            
+        }
+
+        header h1{
+            font-size: 35px;
+            padding: 8px;
+            font-weight: 500;
+        }
+        header select{
+            font-size: 30px;
+            padding: 5px;
+            position: absolute;
+            left: 5%;
+            width: 200px;
+            border-radius: 10px;
+            background: none;
+            color: rgb(255, 254, 254);
+            
+        }
+        .city{
+            font-size: 30px;
+            font-weight: 500;
+            padding: 15px;
+        }
+        .city input{
+            font-size: 20px;
+            border-radius: 10px;
+            width: 250px;
+            border: none;
+            outline: none;
+            background: rgb(200, 230, 255);
+        }
+
+    </style>
+<body>
+    
+    <header>
+       
+            <h1>أوقات الصلاة</h1>
+
+            <select name="pray" id="prayTime" style="background: none;  color: white ;"></select>
+        
+    </header>
+    
+    <div class="content" style="display: flex;">
+
+        <div class="city">
+            <h2 id="city-mr">انشيري</h2>
+            <h3 id="year">2025 - 25 - aute</h3>
+        </div>
+       
+    </div>
+
+        <div class="prayers">
+            <div class="cards width-alfjr">
+                <div class="prayer">
+                    <h2>الفجر</h2>
+                </div>
+                <div class="body">
+                    <h3 class="time" id="fajr-time">6:00</h3>        
+                </div>
+            </div>
+
+
+            <div class="prayers">
+                <div class="cards">
+                    <div class="prayer">
+                        <h2>الشروق</h2>
+                    </div>
+                    <div class="body">
+                        <h3 class="time" id="sunrise-time">7:00</h3>        
+                    </div>
+                </div>
+            <!-- ؟؟؟ -->
+
+            <div class="cards">
+                <div class="prayer">
+                    <h2>الظهر</h2>
+                </div>
+                <div class="body">
+                    <h3 class="time" id="dhuhr-time">14:30</h3>        
+                </div>
+            </div>
+
+            <div class="cards">
+                <div class="prayer">
+                    <h2>العصر</h2>
+                </div>
+                <div class="body">
+                    <h3 class="time" id="asr-time">17:00</h3>        
+                </div>
+            </div>
+
+            <div class="cards">
+                <div class="prayer">
+                    <h2>المغرب</h2>
+                </div>
+                <div class="body">
+                    <h3 class="time" id="sunset-time">19:30</h3>       
+                </div>
+            </div>
+
+            <div class="cards">
+                <div class="prayer">
+                    <h2>العشاء</h2>
+                </div>
+                <div class="body">
+                    <h3 class="time" id="isha-time">21:30</h3>        
+                </div>
+            </div>
+        </div>
+
+    </div>
+</body>
+    
+    <script>
+       
+    //    function showSelectedOption(){
+          
+    //     let select = document.getElementById("prayTime").value
+    //     console.log(select)
+    //      document.getElementById("city-mr").innerHTML = select                
+       
+
+        // let citySelect = document.getElementById("citySelect").value
+
+        // document.getElementById("year").innerHTML = ""
+        // for(pry of citySelect){
+        //     console.log(citySelect)
+        //     document.getElementById("year").innerHTML += `<option value="2025">${pry}</option>`
+        // }
+
+
+
+        //let citySelect = document.getElementById("citySelect").
+        
+
+        //document.getElementById("city-mr").innerHTML = city
+        //  `<option value="2025"></option>`
+       
+
+        //citySelect.innerHTML = ""
+
+        //`
+        //         <option value="2025">2020</option>
+        //         <option value="2025">2020</option>
+        //         <option value="2025">2020</option>
+        //         <option value="2025">2020</option>
+        //         <option value="2025">2020</option>
+        //         <option value="2025">2020</option>
+        //         `
+        // let years = []
+        // if(select === "Nuakchott"){
+        //     years = [2020,2021,2022,2023,2024,2025]
+        // }else if(select === "Dakar"){
+        //     years = [2020,2021,2022,2023,2024,2025]
+        // }else if(select === "Bamako"){
+        //     years = [2020,2021,2022,2023,2024,2025]
+        // }else if(select === "kahira"){
+        //     years = [2020,2021,2022,2023,2024,2025]
+        // }else if(select === "Dewha"){
+        //     years = [2020,2021,2022,2023,2024,2025]
+        // }else if(select === "Abou dhabi"){
+        //     years = [2020,2021,2022,2023,2024,2025]
+        // }else if(select === "Riyadh"){
+        //     years = [2020,2021,2022,2023,2024,2025]
+        // }else if(select === "Tarables"){
+        //     years = [2020,2021,2022,2023,2024,2025]
+        // }
+
+        // for (let y of years){
+        //     let option = document.createElement("option")
+        //     option.value = year
+        //     option.text = year
+        //     citySelect.appendChild(option)
+        // }
+        // let selectedOption = select.options[select.options.selectedIndex].text
+
+        // document.getElementById("city-mr").innerHTML = selectedOption                
+    //    }
+            
+
+        let cities = [
+            {
+                arabicName: "انشيري",
+                name: "Inchiri"
+            },
+            {
+                arabicName: "لبراكنة",
+                name: "Brakna"
+            },
+            {
+                arabicName: "ترارزا",
+                name: "Trarza"
+            },
+            {
+                arabicName: "نواديبو",
+                name: "Dakhlet Nouâdhibou"
+            },
+            {
+                arabicName: "ادرار",
+                name: "Adrar"
+            }, {
+                arabicName: "تكانت",
+                name: "Tagant"
+            },
+            {
+                arabicName: "الحوض الغربي",
+                name: "Hodh el Gharbi"
+            },
+            {
+                arabicName: "الحوض الشرقي",
+                name: "Hodh ech Chargui"
+            },
+            {
+                arabicName: "نواكشوط",
+                name: "Nouakchott Nord"
+            },
+            {
+                arabicName: "الهند",
+                name: " India"
+            },
+            {
+                arabicName: "مكة المكرمة",
+                name: " Makkah al Mukarramah"
+            },
+            {
+                arabicName: "الرياض",
+                name: " Ar Riyad"
+            }
+            
+
+            
+
+        ]
+        for (let city of cities){
+            const content = ` <option>${city.arabicName}</option>`
+
+            document.getElementById("prayTime").innerHTML += content 
+        }
+
+        document.getElementById("prayTime").addEventListener("change", () =>{
+            
+            document.getElementById("city-mr").innerHTML = document.getElementById("prayTime").value
+
+           let cityName = ""
+            for(let city of cities){
+                if(city.arabicName ==  document.getElementById("prayTime").value){
+                    cityName =city.name
+                }
+            }
+            getPrayersTimingsOfCity(cityName)
+
+
+
+
+
+
+            // if(document.getElementById("prayTime").value == "انشيري"){
+            //     getPrayersTimingsOfCity("Inchiri")
+            // }else if(document.getElementById("prayTime").value == "لبراكنة"){
+            //     getPrayersTimingsOfCity("Brakna")
+            // }else if(document.getElementById("prayTime").value == "ترارزا"){
+            //     getPrayersTimingsOfCity("Trarza")
+            // }else if(document.getElementById("prayTime").value == "نواديبو"){
+            //     getPrayersTimingsOfCity("Dakhlet Nouâdhibou")
+            // }else if(document.getElementById("prayTime").value == "ادرار"){
+            //     getPrayersTimingsOfCity("Adrar")
+            // }else if(document.getElementById("prayTime").value == "الحوض الشرقي"){
+            //     getPrayersTimingsOfCity("Hodh ech Charguه")
+            // }else if(document.getElementById("prayTime").value == "الحوض الغربي"){
+            //     getPrayersTimingsOfCity("Hodh el Gharbi")
+            // }else if(document.getElementById("prayTime").value == " تكانت"){
+            //     getPrayersTimingsOfCity("Tagant")
+            // }
+            // console.log(document.getElementById("prayTime").value)
+        })
+
+
+        function getPrayersTimingsOfCity(cityName){
+
+                let params = {
+                country: "MR",
+                city:  cityName //"Nouakchott Nord"
+            }
+                axios.get('http://api.aladhan.com/v1/timingsByCity',{
+                params: params
+                    
+            })
+            .then((response) => {
+                const timings = response.data.data.timings
+                fillTimePrayer("fajr-time", timings.Fajr)
+                fillTimePrayer("sunrise-time", timings.Sunrise)
+                fillTimePrayer("dhuhr-time", timings.Dhuhr)
+                fillTimePrayer("asr-time", timings.Asr)
+                fillTimePrayer("sunset-time", timings.Sunset)
+                fillTimePrayer("isha-time", timings.Isha)
+
+                const readableDate = response.data.data.date.readable
+                const weekDay = response.data.data.date.hijri.weekday.ar
+                const date = weekDay + " " + readableDate
+                document.getElementById("year").innerHTML = date
+                //document.getElementById("fajr-time").innerHTML = timings.Fajr
+                //console.log(response.data.data.timings)
+                //console.log(weekDay + " " +readableDate)
+            })
+            .catch((error) => {
+                console.log(error)
+            })
+        }
+
+        getPrayersTimingsOfCity("Inchiri")
+
+        
+       
+        
+        function fillTimePrayer(id, time){
+            document.getElementById(id).innerHTML = time
+
+        }
+         
+    </script>
+</html>
